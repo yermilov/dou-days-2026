@@ -4,7 +4,12 @@ export type Lang = 'uk' | 'en';
 
 export const LANG_STORAGE_KEY = 'deckLang';
 
+export const LANG_URL_PARAM = 'lang';
+
+/** `?lang=en` / `?lang=uk` in the URL wins over the stored preference, so links are shareable. */
 export function getInitialLang(): Lang {
+  const fromUrl = new URLSearchParams(window.location.search).get(LANG_URL_PARAM);
+  if (fromUrl === 'en' || fromUrl === 'uk') return fromUrl;
   try {
     return localStorage.getItem(LANG_STORAGE_KEY) === 'en' ? 'en' : 'uk';
   } catch {

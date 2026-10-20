@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { PresentationProps } from '../types/slides';
 import { useSlideNavigation } from '../hooks/useSlideNavigation';
 import { NavigationContext } from '../context/NavigationContext';
-import { LanguageContext, LANG_STORAGE_KEY, getInitialLang, type Lang } from '../context/LanguageContext';
+import { LanguageContext, LANG_STORAGE_KEY, LANG_URL_PARAM, getInitialLang, type Lang } from '../context/LanguageContext';
 import { useTouchNavigation } from '../hooks/useTouchNavigation';
 import { Slide } from './Slide';
 import { TerminalInput } from './TerminalInput';
@@ -63,6 +63,10 @@ export function Presentation({ slides, initialSlide = 0 }: PresentationProps) {
     } catch {
       // Storage unavailable (private mode) — the switch still applies for this session.
     }
+    // Keep the address bar shareable: reflect the language in ?lang=, preserving other params and the slide hash.
+    const url = new URL(window.location.href);
+    url.searchParams.set(LANG_URL_PARAM, next);
+    window.history.replaceState(null, '', url);
   }, []);
 
   useEffect(() => {
