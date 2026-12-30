@@ -1,7 +1,7 @@
 # Design System
 
 Hybrid aesthetic: **original Claude-Code-inspired layouts** (terminal command
-prompts, `$ pattern --foo` headings, `> ` bullets, `> ` input prompt,
+prompts, `// ` headings, `> ` bullets, `> ` input prompt,
 `context left until auto-compact` counter) rendered in the **DOU Days 2026
 visual style** — IBM Plex Sans font and the DOU magenta / mint / violet
 colour palette.
@@ -9,7 +9,7 @@ colour palette.
 **Every slide** sits on a fixed 1920×1080 stage scaled uniformly via
 `transform: scale(min(w/1920, h/1080))` (handled by `src/components/Slide.tsx`).
 All slides render the same cohesive chrome: DOU logo top-right + "Київ, 2026"
-badge top-left (from `SlideChrome`) + a sonar backdrop (from `SonarPattern`).
+badge top-left (from `SlideChrome`; "Kyiv, 2026" in English) + a sonar backdrop (from `SonarPattern`).
 The bottom timer + terminal input bar render *outside* the stage and are
 unchanged by this scaling.
 
@@ -19,8 +19,8 @@ The **title slide is a pixel-perfect reproduction of the DOU template title**
 `showCityBadge={false}` to avoid duplication), and positions every element
 with absolute stage-px coordinates. Body slides share the same stage and
 chrome but use a flex-centred `.slide--body` wrapper and a randomised sonar
-picked from the 3-image pool in `public/sonar/`. The picker is deterministic
-and stable under slide reordering — see the cohesive-chrome reference doc.
+picked at random from the 3-image pool in `public/sonar/` on every visit — see
+the cohesive-chrome reference doc.
 
 See [../../pixel-perfect-translation/references/calibration-methodology.md](../../pixel-perfect-translation/references/calibration-methodology.md) for the
 methodology used to extract exact coordinates from the template PPTX and
@@ -46,17 +46,17 @@ in HTML/CSS. SVG `fill` / `stroke` attributes can use the hex directly.
 | Token | Hex | Role |
 | --- | --- | --- |
 | `--dou-white` | `#FFFFFF` | Primary text |
-| `--dou-deep-purple` | `#270950` | Slide gradient, top-left |
-| `--dou-near-black` | `#0D021B` | Slide gradient, bottom-right |
+| `--dou-deep-purple` | `#270950` | Slide gradient, bottom |
+| `--dou-near-black` | `#0D021B` | Slide gradient, top |
 | `--dou-bg-solid` | `#0F0820` | CodeBlock / TerminalInput panel |
-| `--dou-bg-gradient` | `linear-gradient(135deg, #270950 0%, #0D021B 100%)` | Slide background |
+| `--dou-bg-gradient` | vertical, near-black top → deep purple bottom | Slide background |
 
 ### Accents
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--dou-magenta` | `#FF16B1` | Primary accent — h1, `--flag` args, bullet prefix, input prompt |
-| `--dou-mint` | `#02FEB9` | Secondary accent — h2, `pattern` keyword, links |
+| `--dou-magenta` | `#FF16B1` | Primary accent — h1, second part of an h2, bullet prefix, input prompt |
+| `--dou-mint` | `#02FEB9` | Secondary accent — h2, first part of an h2, links |
 | `--dou-violet` | `#7626FF` | Tertiary accent — h3, alt headings |
 | `--dou-violet-light` | `#8D88FA` | Purple-ish token in syntax highlighting |
 | `--dou-cyan` | `#02D6FE` | Inline code, technical callouts |
@@ -98,44 +98,45 @@ use `--dou-*` directly.
 - **Exception:** `CodeBlock` and inline `<code>` keep **JetBrains Mono**.
 - Token: `--font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;`
 
-### 2-sizes-per-slide rule (unchanged from the original site)
+### 2–3 sizes per slide
 
-Every non-title slide uses exactly two sizes:
+- **Heading**: the slide's `<h2>`, sized and positioned by `.slide--body h2` in
+  `src/styles/slides.css`. `--slide-text-h2` does not reach it.
+- **Text**: `--slide-text-body` — bullets, section headers, labels, SVG text.
+- **Code**, on code slides only: `--slide-text-code`.
 
-- **Heading**: `--font-size-h2` (3.5rem) — the slide's `<h2>`
-- **Text**: `--slide-text-normal` (1.35rem) — bullets, section headers,
-  labels, everything else
-
-Title slide gets three sizes (hero + tagline + subtitle).
+The current values are in `theme.css` and `slides.css`. The title slide has its
+own sizes, literals in the `.title-hero*` and `.slide--hero …` rules.
 
 ---
 
-## 3. Layouts (unchanged from pre-rebrand)
+## 3. Layouts
 
-All original layout patterns from `CLAUDE.md` are preserved:
+Copy a live slide, not a description of one:
 
-1. **Hero Title** (TitleSlide, FinalSlide)
-2. **Header-Only** (SoftwareFactorySlide, AutoApproveHookSlide)
-3. **Bullet List + Reveals** — `<h2>` with `$ pattern --foo` structure +
-   `SlideItem` components with `revealStage >= N` guards
-4. **Two-Column: Text + Code**
-5. **Two-Column: Text + Visual**
-6. **Full Image** (`.image-slide`)
-7. **Data Visualisation** (custom SVG)
-8. **Timeline** — git-log layout
+| Layout | Copy from |
+| --- | --- |
+| Bullets with reveals | `HumanAiEngSlide.tsx` |
+| Text + picture | `AgentExampleSlide.tsx` |
+| Text + code panel that swaps per reveal | `AgentWorkflowSlide.tsx` |
+| Section divider | `OrgSectionSlide.tsx` |
+| Data visualisation (SVG) | `AIInnovatorCurveSlide.tsx` |
+| Timeline (git-log) | `TimelineSlide.tsx` |
+| Title / closing | `TitleSlide.tsx` / `FinalSlide.tsx` |
 
-Every slide h2 follows the `$ pattern --command` idiom:
+Do not copy `AgentsSlide.tsx` or `AutonomousAiSlide.tsx`: they are not in the
+deck and use the previous palette.
+
+An `<h2>` opens with a dim `//`, then a mint part and a magenta part, in both
+languages:
 
 ```tsx
 <h2>
-  <span className="text-dim">$</span>{' '}
-  <span className="text-green">pattern</span>{' '}
-  <span className="text-orange">--explore-and-have-fun</span>
+  <span className="text-dim">//</span>{' '}
+  <span className="text-green">{tr(lang, 'людино', 'human')}</span>
+  <span className="text-orange">{tr(lang, 'центричність', '-centricity')}</span>
 </h2>
 ```
-
-With the DOU palette aliases, this renders as dim-white `$` + mint `pattern` +
-magenta `--explore-and-have-fun` in IBM Plex Sans.
 
 ---
 
@@ -145,7 +146,7 @@ magenta `--explore-and-have-fun` in IBM Plex Sans.
   background, magenta focus border (no glow).
 - **SlideProgress**: `context left until auto-compact N%` copy, magenta
   progress-bar fill.
-- **Timer**: IBM Plex Sans tabular-nums, dim-white text.
+- **Timer**: IBM Plex Sans tabular-nums, coloured by pace (mint, yellow, red).
 
 **Every staged slide** carries the same chrome overlay:
 `SlideChrome` renders the `DOU|))` logo top-right + "Київ, 2026" badge
@@ -162,27 +163,21 @@ placement tokens, and how to add a new slide.
 
 ---
 
-## 4a. Content density limits per slide type
+## 4a. Content density per slide type
 
-The fixed 1920×1080 stage gives every slide a hard ceiling. At our calibrated
-typography (`--slide-text-h2: 7.5rem` / `--slide-text-body: 2.375rem`) the
-following table is what reliably fits without overflow. **Use it as a hard
-cap when reviewing or composing slides** — overflow means split the slide,
-not shrink the type.
+The stage is 1920×1080. Under the heading, `.slide--body` leaves a 1680×740 box
+for content; anything taller is clipped. **Overflow means split the slide or cut
+copy, not shrink the type.** Starting points, to be confirmed by a screenshot in
+Ukrainian, which runs longer:
 
-| Slide type | Max content (at 7.5rem h2 / 2.375rem body) |
+| Slide type | Max content |
 | --- | --- |
 | Title (hero) | 1 heading + 1 subtitle + optional tagline |
-| Content (bullets) | 1 heading + 4–6 `SlideItem`s **or** 1 heading + 2 paragraphs |
+| Bullets | 1 heading + 4–6 `SlideItem`s **or** 1 heading + 2 paragraphs |
 | Feature grid | 1 heading + 6 cards (2×3 or 3×2) |
 | Code | 1 heading + 8–10 lines of code |
 | Quote | 1 quote (≤3 lines) + attribution |
-| Image (`.image-slide`) | 1 heading + 1 image (≈540 stage-px tall, leaves room for chrome + heading) |
-
-The image bound is **stage pixels**, not vh — our stage is fixed-height so
-the upstream "≤60vh" idiom translates to ≈540 stage-px (1080 minus chrome
-margins and an h2). When uncertain, screenshot at desktop dimensions and
-verify with the design-system checklist.
+| Image | 1 heading + 1 image, at most 740 stage px tall |
 
 ---
 
@@ -190,16 +185,16 @@ verify with the design-system checklist.
 
 - ✅ IBM Plex Sans everywhere. CodeBlock keeps JetBrains Mono.
 - ✅ Use `--dou-*` tokens in new CSS. SVG may use hex constants in JS.
-- ✅ Keep the `$ pattern --foo` h2 idiom on content slides.
+- ✅ Keep the `// ` h2 idiom (§3) on content slides.
 - ✅ Keep the `> ` bullet / input prompt / section-header `// ` prefix.
 - ✅ All body slides get cohesive chrome (logo + Kyiv badge + sonar backdrop) for free via `chrome: 'global'` (the default).
-- ✅ Edit font sizes from one place: `--slide-text-h2`, `--slide-text-body`, `--slide-text-code` in `src/styles/theme.css`.
+- ✅ Edit text and code sizes in `src/styles/theme.css` (`--slide-text-body`, `--slide-text-code`), the heading size in `.slide--body h2` (`src/styles/slides.css`).
 - ❌ No text-shadow / glow / phosphor / scanline effects.
 - ❌ No hardcoded hex in slide JSX `style={}`. Exception: SVG attributes.
 - ❌ Don't exceed the 2–3 sizes-per-slide rule. Reduce content or split
   slides if they overflow. Never introduce a new font size to fix one slide.
-- ❌ Don't edit `--hero-*` tokens while retuning body typography — the title
-  slide's pixel-perfect calibration depends on them staying fixed.
+- ❌ Don't edit the `.title-hero*` / `.slide--hero` rules while retuning body
+  typography — the title slide's pixel-perfect calibration depends on them.
 
 ---
 
@@ -225,8 +220,7 @@ value as a CSS variable first:
 }
 ```
 
-This is a future caveat — today the deck does not use chrome `clamp()`
-extensively. If you add the first one, follow this pattern.
+`theme.css` uses chrome `clamp()` for its phone sizes; negate one only this way.
 
 ---
 
@@ -234,9 +228,11 @@ extensively. If you add the first one, follow this pattern.
 
 | File | Role |
 | --- | --- |
-| `public/dou-logo.png` | Browser tab favicon + title-slide top-right logo |
+| `public/dou-logo.png` | Top-right logo on every slide |
+| `public/favicon.svg`, `public/favicon-32.png` | Browser tab icon |
+| `public/og-preview.png` | Social preview card |
 | `public/dou-sonar-hero.png` | Title-slide full-bleed sonar background (extracted from the dark template) |
-| `public/favicon.png` | (unused; may be removed) |
-| `public/*.png|jpg|jpeg|mp4|wav` | Per-slide media |
+| `public/sonar/` | Body-slide sonar pool |
+| `src/assets/` | Per-slide media (preloaded by `src/utils/preloadAssets.ts`) |
 
 See `public/ASSET_PROVENANCE.md` for extraction details.

@@ -32,7 +32,7 @@ stage and unchanged. Slides never overlap the bottom bar.
 
 ```
 <div.stage-viewport>
-  <SonarPattern variant={'title' | 'body'} slideIndex slideId />
+  <SonarPattern variant={'title' | 'body'} />
   <div.stage style={transform: scale(...)} width=1920 height=1080>
     <SlideChrome showCityBadge={chrome !== 'hero'} />
     <div.slide.slide--{hero|body}>
@@ -115,7 +115,8 @@ field defaults to `'global'`, which automatically gets logo + Kyiv badge
 `SlideElements` (`SectionHeader`, `SlideItem`, `Code`, `Emphasis`,
 `Quote`, `SlideLink`) and sit inside a flex container that doesn't try to
 position itself absolutely — the `.slide--body` wrapper handles vertical
-centring and padding.
+centring and padding. The `<h2>` is positioned for you, directly below the
+badge.
 
 ## Adding a new template-matched hero slide
 
@@ -124,7 +125,8 @@ Set `chrome: 'hero'` on the `SlideDefinition`. Then calibrate:
 1. Extract the slide's background asset from the template per
    `../../pixel-perfect-translation/references/calibration-methodology.md`.
 2. Add a variant to `SonarPattern` (currently only `'title'` and `'body'`
-   exist) if the template asset differs from what's already in the pool.
+   exist) if the template asset differs from what's already in the pool, and
+   select it in `Slide.tsx`, where `sonarVariant` is `'title'` for every hero.
 3. Author a per-slide CSS class with absolute stage-px positions for
    every element. Follow `.title-hero__*` as the template.
 

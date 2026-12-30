@@ -1,5 +1,9 @@
 # Creating Slides with Side Images
 
+> **Obsolete — do not follow.** This recipe comes from an earlier deck: its slide, CSS classes,
+> stylesheet, images and palette are not in this repo, and its `100vw` / `100vh` sizes break inside the
+> 1920×1080 stage. For a picture beside text copy `src/slides/AgentExampleSlide.tsx`.
+
 This document describes how to create slides with images on both sides of the text content, like the MCP slide.
 
 ## Overview

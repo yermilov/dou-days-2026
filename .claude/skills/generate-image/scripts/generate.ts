@@ -14,7 +14,7 @@ import { join, dirname } from 'path';
 import { existsSync } from 'fs';
 
 // Configuration
-const GEMINI_MODEL = 'gemini-3-pro-image-preview';
+const GEMINI_MODEL = 'gemini-3-pro-image';
 const OUTPUT_DIR = 'public';
 const PROMPTS_DIR = 'src/prompts';
 

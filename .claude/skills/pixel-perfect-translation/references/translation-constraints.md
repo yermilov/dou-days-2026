@@ -37,6 +37,8 @@ below it.
 
 For each string you change:
 
+0. **Change both languages.** The title slide is bilingual (`<T uk="…" en="…" />`);
+   both strings must fit the same box.
 1. **Translate for meaning, not just words.** Ukrainian is often a few
    characters longer than English when mapping 1:1, but a natural
    translation is typically similar in glyph count.
@@ -62,14 +64,14 @@ Tune in this order (least invasive first):
 
 1. **Rephrase shorter.** Drop an adverb, prefer a more compact verb. Text
    changes are cheaper than CSS changes.
-2. **Tighten tracking.** Reduce `letter-spacing` by `-0.01em` increments.
-   Any lower than `0.04em` on uppercase text starts to feel cramped.
-3. **Drop font size one notch.** Keep sizes divisible by 2 and don't drop
+2. **Tighten tracking.** Reduce `letter-spacing` by `-0.01em` increments, and
+   check that uppercase text does not look cramped: the title is already
+   slightly negative.
+3. **Drop font size one notch** (hero slides only). Keep sizes divisible by 2 and don't drop
    below roughly 28px on hero slides — the talk is presented in a
    conference hall; sub-28px text becomes unreadable from the back rows.
-4. **Widen the block** in `slides.css`, but never past the calibrated
-   maximum documented on the selector — pushing further overlaps adjacent
-   stage elements.
+4. **Widen the block** in `slides.css`, but keep it inside the 1920px stage and
+   clear of the elements beside it.
 5. **Accept a two-line wrap** as a last resort.
 
 ## When adding a new hero slide

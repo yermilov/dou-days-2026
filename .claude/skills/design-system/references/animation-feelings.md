@@ -5,8 +5,8 @@ Effect-to-feeling reference table — adapted from `zarazhangrui/frontend-slides
 mood matches what we want the audience to feel.
 
 **This deck mostly hits the Techy/Futuristic row** (terminal command prompts,
-mono accents, magenta/violet glows, sonar grid backdrop, `> ` bullet prefix,
-`$ pattern --foo` h2 idiom). When in doubt, lean into that lane and resist
+mono accents, sonar ring backdrop, `> ` bullet prefix,
+`// ` h2 idiom). When in doubt, lean into that lane and resist
 borrowing patterns from other rows.
 
 | Mood / Aim | Effects that create it | Where it shows up here |
@@ -32,15 +32,17 @@ for this deck:
 
 ## Reveal-stage motion conventions
 
-- **Bullet reveals** (`SlideItem` with `delay`): 250–350ms, `cubic-bezier(0.19, 1, 0.22, 1)`
-  ease-out-expo, slide-in-from-left of ~12px.
+- **Bullet reveals** (`SlideItem` with `delay`): built in; `delay` is in **seconds**.
+  Pick the motion with `revealAs` (`fade` by default).
 - **Code panel** (`.code-reveal`): keep current keyframe; do not nest a second
   reveal inside it.
-- **Stagger**: 60–80ms between adjacent `SlideItem`s feels right at our type
+- **Stagger**: 60–80ms (`delay={i * 0.08}`) between adjacent `SlideItem`s feels right at our type
   scale. Avoid >120ms — the audience reads ahead and the cascade looks
   laboured.
 - **Reduced motion**: snap every animation to its final keyframe via the
-  global `@media (prefers-reduced-motion: reduce)` block in `theme.css`.
+  global `@media (prefers-reduced-motion: reduce)` block in `theme.css`. A new class
+  that starts at `opacity: 0` needs `reveal` in its name, or an entry in that block
+  and the `data-export` one above it, or the PDF export captures it hidden.
 
 ## When borrowing from external decks
 

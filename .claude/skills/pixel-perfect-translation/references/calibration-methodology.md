@@ -12,8 +12,9 @@ Reproduce slide 1 of the
 badge, uppercase-white title block, magenta description block, `DOU|))` logo
 top-right — while the bottom timer + terminal-input bar stay unchanged.
 
-Content slides (2+) are untouched; only the title slide opts into the hero
-layout via `hero: true` on its `SlideDefinition`.
+Only the title slide opts into the hero layout, via `chrome: 'hero'` on its
+`SlideDefinition`. Body slides share the same scaled stage with their own chrome
+(`design-system` skill → `references/cohesive-chrome.md`).
 
 ## Reference frame: 1920×1080 stage with transform: scale()
 
@@ -25,8 +26,7 @@ stage to fit the browser viewport via `transform: scale(min(w/1920, h/1080))`.
 Pixel coordinates in the hero CSS (`top: 458px`, `left: 370px`, …) are against
 this 1920×1080 reference frame. At any window size the browser scales
 uniformly, so relative positions never drift. Implemented in
-`src/components/Slide.tsx` for slides where `hero === true` only — content
-slides keep their original flex/padding layout.
+`src/components/Slide.tsx` for every slide except `chrome: 'none'`.
 
 ## Methodology: extract exact coordinates from the template's PPTX
 
@@ -51,6 +51,10 @@ For any `<a:xfrm>` element with `<a:off x=… y=…/>` and `<a:ext cx=… cy=…
 divide EMU values by 4762.5 to get the stage-pixel position + size.
 
 ### Shape coordinates (extracted from slide1.xml)
+
+These are the TEMPLATE's values. The title and description blocks were moved and
+resized since to fit the larger type: their live values are in the `.title-hero*`
+rules of `src/styles/slides.css`. Do not reset them to this table.
 
 | Shape | stage x / y | width × height |
 | --- | --- | --- |
@@ -97,6 +101,9 @@ sized to the **scaled source** and offset by the **negated scaled crop origin**:
 </div>
 ```
 
+The same numbers in stage px (`slides.css` writes the sonar's as percentages of the
+box, because the backdrop fills the viewport outside the scaled stage):
+
 ```css
 .sonar-pattern--hero {
   width: 1920px; height: 1080px; overflow: hidden;  /* shape box */
@@ -113,13 +120,9 @@ offset −46/−19).
 
 ## Typography on the title slide
 
-Template font sizes are small for a conference hall. We bump them ≈40% over
-the template to improve back-of-room readability:
-
-- Title (`.title-hero__title`): **78px**, weight 700, uppercase.
-- Description / tagline (`.title-hero__tagline`): **56px**, weight 600.
-- Speaker line (`.title-hero__speaker`): **38px**, weight 400.
-- `Київ, 2026` tag (`.title-hero__tag`): **34px**, weight 600.
+Template font sizes are small for a conference hall, so the slide uses larger
+ones. They are literals in the `.title-hero*` and `.slide--hero …` rules of
+`src/styles/slides.css`; read the current values there.
 
 ### CSS-specificity gotcha
 
@@ -129,8 +132,8 @@ and **loses**, silently forcing the tagline back to the body-text size. Work
 around this by selecting within the hero scope:
 
 ```css
-.slide--hero p.title-hero__tagline  { font-size: 56px; }   /* 0,2,1 — wins */
-.slide--hero h1.title-hero__title   { font-size: 78px; }   /* 0,2,1 — wins */
+.slide--hero p.title-hero__tagline  { font-size: …; }   /* 0,2,1 — wins */
+.slide--hero h1.title-hero__title   { font-size: …; }   /* 0,2,1 — wins */
 ```
 
 Same pattern for the speaker line.
@@ -175,8 +178,8 @@ on the left are mostly reacting to the 16:9 aspect vs the square source.
 
 | File | Role |
 | --- | --- |
-| `src/slides/TitleSlide.tsx` | JSX structure + `hero: true` flag |
-| `src/components/Slide.tsx` | Hero branch: 1920×1080 stage with `transform: scale()` |
+| `src/slides/TitleSlide.tsx` | JSX structure + `chrome: 'hero'` |
+| `src/components/Slide.tsx` | 1920×1080 stage with `transform: scale()` |
 | `src/components/SonarPattern.tsx` | Wrapper + inner img |
 | `src/components/SlideChrome.tsx` | Logo wrapper + inner img |
 | `src/styles/slides.css` | All hero CSS (search `.slide--hero`, `.title-hero`, `.sonar-pattern--hero`, `.slide-chrome__logo`) |
@@ -191,13 +194,14 @@ on the left are mostly reacting to the 16:9 aspect vs the square source.
    `<a:xfrm>` with EMU coordinates — divide by 4762.5 for stage pixels.
 3. For images, look for `<a:srcRect>` and record l/r/t/b percentages.
 4. To replicate srcRect+stretch in CSS, compute:
-   - `scaleX = 1 / (1 − l%/100 − r%/100)`
-   - `scaleY = 1 / (1 − t%/100 − b%/100)`
-   - `display_width  = source_w × scaleX`; `display_height = source_h × scaleY`
-   - `offset_left = −(source_w × l%/100) × scaleX`
-   - `offset_top  = −(source_h × t%/100) × scaleY`
+   - `display_width  = box_w / (1 − l%/100 − r%/100)`
+   - `display_height = box_h / (1 − t%/100 − b%/100)`
+   - `offset_left = −(l%/100) × display_width`
+   - `offset_top  = −(t%/100) × display_height`
+
+   Check: the logo (box 364×84) gives 440×122, offset −46/−19.
 5. Apply via wrapper(box size) + inner img(scaled source size, offset).
-6. Verify side-by-side against image 2 at multiple window sizes — with
+6. Verify side-by-side against the template slide at multiple window sizes — with
    `transform: scale()` the layout must be identical at every size.
 
 Coordinates can be checked at runtime via
