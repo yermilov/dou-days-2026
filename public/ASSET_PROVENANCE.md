@@ -15,7 +15,7 @@
 - Template: **DOU Days 2026 — Dark speaker template** (Google Slides)
 - URL: https://docs.google.com/presentation/d/1--lbLSvxQ-V4aFgJfHkOyrzO_QbAF6Sp4RtoGwGZQhY
 - Extracted: 2026-04-18 (logo + title sonar); 2026-04-21 (sonar pool variants 01–03)
-- Dimensions at capture: `dou-logo.png` 226×63 px (source file 2048×571); `dou-sonar-hero.png` 1774×1774 px; `sonar/dou-sonar-01.png` 2048×1955 px; `sonar/dou-sonar-02.png` 2048×1152 px; `sonar/dou-sonar-03.png` 2014×2048 px
+- Dimensions at capture: `dou-logo.png` 2048×571 px (226×63 as displayed at capture); `dou-sonar-hero.png` 1774×1774 px; `sonar/dou-sonar-01.png` 2048×1955 px; `sonar/dou-sonar-02.png` 2048×1152 px; `sonar/dou-sonar-03.png` 2014×2048 px
 
 ### Extraction method
 
@@ -27,7 +27,7 @@ converts the response to a base64 data URL, and triggers a local PNG download.
 ### Usage rights
 
 These assets belong to the DOU Days 2026 conference. They are bundled here for
-the speaker (`yaroslav.yermilov@grammarly.com`) to use on the web presentation
+the speaker (Yaroslav Yermilov) to use on the web presentation
 — the same purpose as the official templates the conference distributed to
 speakers. This licensing note applies to **every** asset in this file: the
 logo, all sonar/ring backgrounds under `public/` (root + `public/sonar/`), and

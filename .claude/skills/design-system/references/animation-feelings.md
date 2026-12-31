@@ -34,8 +34,8 @@ for this deck:
 
 - **Bullet reveals** (`SlideItem` with `delay`): built in; `delay` is in **seconds**.
   Pick the motion with `revealAs` (`fade` by default).
-- **Code panel** (`.code-reveal`): keep current keyframe; do not nest a second
-  reveal inside it.
+- **Code panel** (`.agent-workflow-panel` in `slides.css`): the panel itself animates in
+  (`metaSkillsPanelIn`, 480ms); do not nest a second reveal inside it.
 - **Stagger**: 60–80ms (`delay={i * 0.08}`) between adjacent `SlideItem`s feels right at our type
   scale. Avoid >120ms — the audience reads ahead and the cascade looks
   laboured.

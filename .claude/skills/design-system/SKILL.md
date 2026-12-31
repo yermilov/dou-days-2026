@@ -41,14 +41,14 @@ added() {
 }
 echo "1 sizes";   added src | grep -E "(fontSize|font-size) *[:=][^a-zA-Z]*[0-9]"
 echo "2 derived"; added src | grep -E 'calc\(var\(--(slide-text|font-size)'
-echo "3 hex";     added src/slides src/components | grep -E '#[0-9a-fA-F]{3,8}\b'
+echo "3 hex";     added src/slides src/components src/styles/slides.css | grep -E '#[0-9a-fA-F]{3,8}\b'
 echo "4 rgba";    added src/styles src/slides | grep -E 'rgba?\('
 echo "5 units";   added src | grep -E -- '--terminal-|--vh-full|[0-9](vh|vw)\b'
 echo "done"
 ```
 
 1. Sizes, 2. derived sizes → nothing.
-3. Hex → only SVG `fill`/`stroke` constants.
+3. Hex → only SVG `fill`/`stroke` constants; in `slides.css` nothing (hex lives in `theme.css`).
 4. `rgba()` → nothing (use `color-mix`).
 5. Legacy tokens and viewport units → nothing inside a slide.
 6. `bun run build` passes.
