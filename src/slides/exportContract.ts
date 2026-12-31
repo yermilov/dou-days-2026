@@ -10,7 +10,7 @@
  * or the build fails with a hint to come here and classify it.
  *
  * If you're adding a new slide that does runtime async work:
- *   - Mark it `asyncSettle: true` in `src/slides/index.ts` (via SlideDefinition).
+ *   - Mark it `asyncSettle: true` in the slide's own file (its SlideDefinition).
  *   - Add it to KNOWN_RUNTIME_ASYNC_SLIDES below.
  *   - Have it call `exportRegistry.markSlideSettled(slideId)` once loaded.
  *

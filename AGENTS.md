@@ -7,6 +7,9 @@ Yarik's talk at DOU Days 2026, a React site with Claude Code-style terminal layo
 headings, `> ` bullets, command navigation) in the DOU Days 2026 visual style. Hosted on GitHub Pages
 at https://yermilov.github.io/dou-days-2026
 
+It is one talk, delivered live from this site — not a reusable slide framework or template, and not an
+official DOU Days site: the DOU artwork is here only for this talk.
+
 ## Commands
 
 ```bash
@@ -33,10 +36,11 @@ on every push, so a push is a release. Never run `bun run deploy`: it is a lefto
   `AutonomousAiSlide.tsx` are not in it: they are old, in the previous palette, so do not copy them.
 - `src/slides/exportContract.ts` — a slide file containing `fetch(`, `.then(` or `await `, even as
   displayed code, must be listed here or the build fails; the comment in the file says which list and
-  what else a really async slide needs (its `asyncSettle` flag goes in the slide's own file).
+  what else a really async slide needs.
 - `src/styles/slides.css` — per-slide CSS, one block per slide; tokens are in `src/styles/theme.css`,
   slide primitives in `src/components/SlideElements.tsx`.
 - `src/assets/` — all slide media; images and audio there are preloaded while the title is up.
+  Not in `src/assets/generated/`: it is gitignored, so an import from it builds here and fails in CI.
   `public/` holds only files that need a stable URL (favicons, social card) and the DOU template art,
   whose origin is recorded in `public/ASSET_PROVENANCE.md`.
 
@@ -67,8 +71,6 @@ template: `pixel-perfect-translation` before you touch it. No check in the build
 - **Animated content is MP4, not GIF** (`ffmpeg -i in.gif -vf
   "fps=15,scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -pix_fmt yuv420p -crf 28 out.mp4`, played as
   `<video autoPlay loop muted playsInline src={v} />`) — because a GIF is many times larger.
-- **Keep `key={activeSlide.id}` in `Presentation.tsx`** — because it reshuffles the sonar backdrop on
-  every navigation; without it the first pick stays for the whole talk.
 
 ## Two languages (UA ↔ EN)
 
@@ -100,4 +102,5 @@ it by hand: it holds the session transcripts.
 
 - **`bun install` hangs at «Resolving…»** — check whether the lockfile points at a private registry:
   `grep -n "artifactory" bun.lock`. Only if that finds lines, delete `bun.lock` and `node_modules` and
-  run `bun install`.
+  run `bun install --registry=https://registry.npmjs.org` — because a plain install would write the
+  private registry from your own npm or bun config back into the lockfile.
